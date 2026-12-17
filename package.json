@@ -35,7 +35,7 @@
     "@mdn/browser-compat-data": "8.1.6",
     "@tailwindcss/vite": "4.3.3",
     "@webref/elements": "2.9.2",
-    "astro": "7.4.1",
+    "astro": "7.5.0",
     "bowser": "2.14.1",
     "browserslist": "4.29.4",
     "caniuse-lite": "1.0.30001818",
@@ -56,7 +56,7 @@
     "node-html-parser": "9.0.5",
     "shiki": "4.5.0",
     "typescript": "6.0.3",
-    "vite": "8.3.5",
+    "vite": "8.4.2",
     "workbox-build": "7.4.1",
     "yaml": "2.9.1"
   },
