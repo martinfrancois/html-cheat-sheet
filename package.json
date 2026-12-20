@@ -32,7 +32,7 @@
     "@leeoniya/ufuzzy": "1.0.19",
     "@lezer/highlight": "1.2.5",
     "@lucide/astro": "1.61.0",
-    "@mdn/browser-compat-data": "8.1.6",
+    "@mdn/browser-compat-data": "8.1.13",
     "@tailwindcss/vite": "4.3.3",
     "@webref/elements": "2.9.2",
     "astro": "7.5.1",
