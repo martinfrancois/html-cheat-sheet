@@ -28,11 +28,19 @@ for (const colorScheme of ["light", "dark"] as const) {
           const article = entry(page, id);
           const examples = await article.locator("[data-example]").evaluateAll((figures) => figures.map((figure) => figure.id));
           for (const example of examples) await liveOutput(page, example);
+          // Support badges show usage shares that change with every caniuse-lite release. The mask
+          // below hides a share but not the badge's width, which changes with the share's digits,
+          // so every badge shows the same share before the screenshot.
+          await article.locator("[data-support]").evaluateAll((badges) => {
+            for (const badge of badges) {
+              const walker = document.createTreeWalker(badge, NodeFilter.SHOW_TEXT);
+              for (let text = walker.nextNode(); text; text = walker.nextNode()) text.textContent = text.textContent!.replace(/\d+%/, "50%");
+            }
+          });
           // Chromium captures an element taller than the viewport with its frames blank and its
           // masks missing, so the viewport grows to hold the whole entry.
           const { height } = (await article.boundingBox())!;
           await page.setViewportSize({ width: viewport.width, height: Math.max(viewport.height, Math.ceil(height)) });
-          // Support badges show usage shares that change with every caniuse-lite release.
           await expect(article).toHaveScreenshot(`entry-${id}-${colorScheme}-${device}.png`, { mask: [article.locator("[data-support]")] });
         });
       }
