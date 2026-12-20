@@ -41,7 +41,7 @@
     "caniuse-lite": "1.0.30001833",
     "codemirror": "6.0.2",
     "marked": "18.4.1",
-    "posthog-js": "1.438.13",
+    "posthog-js": "1.458.9",
     "tailwindcss": "4.3.5",
     "web-features": "3.43.0",
     "workbox-window": "7.4.1"
