@@ -189,7 +189,7 @@ for (const [device, viewport] of [
     await page.keyboard.press("Tab");
     await expect.poll(frameOutOfView).toBeUndefined();
 
-    // Firefox stops twice in a frame in Playwright's build, once in Mozilla's.
+    // On past the frame. Playwright's Firefox stopped twice in it before Playwright 1.66.
     while (await frame.evaluate((element) => document.activeElement === element)) await page.keyboard.press("Tab");
     // With the frame scrolled up under the sticky header.
     await frame.evaluate((element) => scrollBy(0, element.getBoundingClientRect().bottom - 10));
@@ -225,19 +225,15 @@ test("a live output frame that Tab focuses shows a focus ring until focus moves 
   expect(await frameFocused()).toBe(true);
 });
 
-test("a live output frame shows no ring while an element inside it shows its own", async ({ page, browserName }) => {
+test("a live output frame shows no ring while an element inside it shows its own", async ({ page }) => {
   await page.goto("/");
   const example = page.locator("#a [data-example]").first();
   const output = await liveOutput(page, (await example.getAttribute("id"))!);
   const box = example.locator("[data-live-output]");
 
   await example.locator("[data-code-view] pre").focus();
+  // Since Playwright 1.66, its Firefox also goes straight to the first link, as Mozilla's does.
   await page.keyboard.press("Tab");
-  // Playwright's Firefox stops on the frame itself first, then on its first link.
-  if (browserName === "firefox") {
-    await expect(box).toHaveAttribute("data-focus-ring");
-    await page.keyboard.press("Tab");
-  }
   await expect(output.getByRole("link").first()).toBeFocused();
   // The page marks the frame a task after the key, so wait for that before looking.
   await page.evaluate(() => new Promise((resolve) => setTimeout(resolve)));
