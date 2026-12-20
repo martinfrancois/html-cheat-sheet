@@ -52,7 +52,7 @@
     "@playwright/test": "1.66.0",
     "@types/node": "26.6.12",
     "axe-core": "4.14.1",
-    "fontaine": "1.0.2",
+    "fontaine": "1.1.1",
     "node-html-parser": "9.0.21",
     "shiki": "4.5.0",
     "typescript": "6.0.3",
