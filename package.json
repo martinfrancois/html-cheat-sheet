@@ -33,7 +33,7 @@
     "@lezer/highlight": "1.2.5",
     "@lucide/astro": "1.61.0",
     "@mdn/browser-compat-data": "8.1.13",
-    "@tailwindcss/vite": "4.3.3",
+    "@tailwindcss/vite": "4.3.5",
     "@webref/elements": "2.9.2",
     "astro": "7.5.1",
     "bowser": "2.14.1",
@@ -42,7 +42,7 @@
     "codemirror": "6.0.2",
     "marked": "18.1.1",
     "posthog-js": "1.438.13",
-    "tailwindcss": "4.3.3",
+    "tailwindcss": "4.3.5",
     "web-features": "3.43.0",
     "workbox-window": "7.4.1"
   },
