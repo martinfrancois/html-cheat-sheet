@@ -16,7 +16,7 @@ What to read, run, and check for every change, and how a change reaches `main`. 
 
 - Keep one change about one thing. Don't mix a dependency update, a reformat, or an unrelated fix
   into it.
-- Write all code, scripts, and tests in TypeScript, never plain JavaScript. Node 24 runs `.ts` files
+- Write all code, scripts, and tests in TypeScript, never plain JavaScript. Node 26 runs `.ts` files
   directly by stripping types, so use only erasable syntax: no `enum`, no `namespace`, no
   constructor parameter properties. Import local files with their `.ts` extension. `pnpm run check`
   type-checks everything.
