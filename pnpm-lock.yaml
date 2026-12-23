@@ -30,8 +30,8 @@ importers:
         specifier: 1.2.5
         version: 1.2.5
       '@lucide/astro':
-        specifier: 1.91.0
-        version: 1.91.0(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+        specifier: 1.93.0
+        version: 1.93.0(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       '@mdn/browser-compat-data':
         specifier: 8.1.13
         version: 8.1.13
@@ -1103,8 +1103,8 @@ packages:
   '@lezer/lr@1.4.11':
     resolution: {integrity: sha512-UwgZcl1R66H2hDzBrA7kWyYmX6s8p5TQ+e/t7CuvgCtBEPxbEPaHYHu+pJBvTvDotEJpuQkJjbXuHiw5Cixxgw==}
 
-  '@lucide/astro@1.91.0':
-    resolution: {integrity: sha512-tF+WT5zzxNi6xDiSdyl4c4I3NvQpGH6XL3VhNmZsnXTnbmSYeRVy5qhXDgtGn3bHFwf2IY4tvrx3TmRd7Yg7oA==}
+  '@lucide/astro@1.93.0':
+    resolution: {integrity: sha512-xx6JThXuBxQGQX+9pMUkY5ZDYTVssKEWjweUL86iHeezgqe0nIyCWE/IQLprHH/+d6MiZ1tUHE8qi4zo4ntcrA==}
     peerDependencies:
       astro: ^4 || ^5 || ^6 || ^7
 
@@ -4858,7 +4858,7 @@ snapshots:
     dependencies:
       '@lezer/common': 1.5.3
 
-  '@lucide/astro@1.91.0(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
+  '@lucide/astro@1.93.0(astro@7.5.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       astro: 7.5.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
 
