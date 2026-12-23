@@ -71,7 +71,6 @@ export function setupLiveOutput(): void {
   addEventListener("keydown", (event) => {
     if (event.key !== "Tab") return;
     setTimeout(() => {
-      showFocusedFrame();
       tabbedFrame = focusedFrame();
       drawFocusRing();
     });
@@ -106,16 +105,4 @@ function drawFocusRing(): void {
   const ringed = frame && frame === document.activeElement && document.hasFocus() && !framesWithFocusInside.has(frame) ? frame.parentElement : null;
   for (const box of document.querySelectorAll("[data-focus-ring]")) if (box !== ringed) box.removeAttribute("data-focus-ring");
   ringed?.setAttribute("data-focus-ring", "");
-}
-
-// Without it, Tab can focus a frame out of sight (WCAG 2.4.11):
-// docs/adr/0025-scroll-a-live-output-frame-that-tab-focuses-into-view.md
-function showFocusedFrame(): void {
-  const focused = focusedFrame();
-  if (!focused) return;
-  // The sticky header and the back-to-top link take these margins (src/styles/global.css).
-  const root = getComputedStyle(document.documentElement);
-  const { top, bottom } = focused.getBoundingClientRect();
-  if (bottom > parseFloat(root.scrollPaddingTop) && top < innerHeight - parseFloat(root.scrollPaddingBottom)) return;
-  focused.scrollIntoView({ block: "nearest" });
 }

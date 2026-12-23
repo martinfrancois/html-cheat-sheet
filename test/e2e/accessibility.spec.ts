@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import type { Result } from "axe-core";
-import { BESIDE_A_SCROLLBAR, layOutEveryEntry, liveOutput, outOfView, renderAllFrames } from "./helpers.ts";
+import { BESIDE_A_SCROLLBAR, layOutEveryEntry, liveOutput, nextFrames, outOfView, renderAllFrames } from "./helpers.ts";
 
 // The rules in docs/agents/accessibility.md: WCAG 2.2 AA everywhere, AAA for contrast (7:1) and
 // text size, in both themes, at desktop and phone width.
@@ -169,6 +169,30 @@ test("Tab never moves focus to a place out of sight", async ({ page }) => {
   }
 });
 
+// The browser jumps to a link in an entry that isn't drawn yet, then the entry above it is drawn far
+// taller than its estimate and pushes the link off the screen:
+// docs/adr/0029-keep-the-element-tab-focuses-in-view-while-the-page-settles.md
+test("what Tab focuses stays in view while the entry above it is drawn, until the reader scrolls", async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto("/");
+  const links = page.locator("article#dialog").getByRole("link");
+  const above = page.locator("article#dialog").locator("xpath=preceding-sibling::article[1]");
+  const heightAbove = () => above.evaluate((article: HTMLElement) => article.offsetHeight);
+  const estimate = await heightAbove();
+  await links.first().evaluate((link: HTMLElement) => link.focus({ preventScroll: true }));
+  await page.keyboard.press("Tab");
+  await expect(links.nth(1)).toBeFocused();
+  await expect.poll(heightAbove).toBeGreaterThan(estimate + PHONE.height / 2);
+  await expect.poll(() => links.nth(1).evaluate(outOfView)).toBeUndefined();
+
+  // Once the reader scrolls away, the page leaves them where they are.
+  await page.evaluate(() => scrollBy(0, 3 * innerHeight));
+  await nextFrames(page);
+  await above.evaluate((article: HTMLElement) => (article.style.marginBottom = "100px"));
+  await nextFrames(page);
+  expect(await links.nth(1).evaluate(outOfView)).toBeDefined();
+});
+
 // A frame with nothing focusable inside, just past either edge of the screen, the case every
 // browser leaves out of sight.
 for (const [device, viewport] of [
@@ -292,10 +316,11 @@ test("a click into a frame inside another example takes the ring away", async ({
 // The browsers that scroll to a frame Tab focuses, when it has nothing focusable inside.
 const SCROLLS_ON_ITS_OWN: string[] = [];
 
-// src/scripts/live-output.ts scrolls a live output frame into view when Tab focuses it, because
+// src/scripts/focus-in-view.ts scrolls a live output frame into view when Tab focuses it, because
 // the browsers don't. This page has none of the site's styles or scripts. When the test fails in
 // one browser, that browser now scrolls on its own: add it to SCROLLS_ON_ITS_OWN and keep
-// showFocusedFrame. Once all three are in the list, remove showFocusedFrame, this test and the list.
+// keepFocusInView. Once all three are in the list, remove this test and the list; docs/adr/0029 says
+// when keepFocusInView can go.
 test("browsers still leave a frame that Tab focuses below the screen", async ({ page, browserName }) => {
   await page.setViewportSize(PHONE);
   await page.setContent(`<button>Before</button><iframe title="Text only" srcdoc="<p>Text</p>" style="display: block; margin-top: 2000px"></iframe>`);
