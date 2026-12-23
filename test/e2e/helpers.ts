@@ -41,6 +41,9 @@ export async function layOutEveryEntry(page: Page): Promise<void> {
   await page.addStyleTag({ content: "[data-entry] { content-visibility: visible !important; }" });
 }
 
+// Two animation frames, enough for the page to have laid out and drawn a change.
+export const nextFrames = (page: Page) => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+
 // Waits until web fonts have loaded, so screenshots never catch a fallback font.
 export async function fontsReady(page: Page): Promise<void> {
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
@@ -53,7 +56,7 @@ export function entry(page: Page, id: string): Locator {
 // Where an element, by default the focused one, sits when none of it is between the page's scroll
 // padding at the top and at the bottom, the part of the screen the sticky header and the
 // back-to-top link leave free. The page scrolls a focused live output frame by the same rule
-// (src/scripts/live-output.ts). Runs in the page: pass it to evaluate.
+// (src/scripts/focus-in-view.ts). Runs in the page: pass it to evaluate.
 export function outOfView(node?: Element | null): string | undefined {
   const element = node ?? document.activeElement;
   if (!element) return "nothing focused";

@@ -2,13 +2,11 @@ import { gunzipSync } from "node:zlib";
 import { expect, type Locator, type Page, type Request, test } from "@playwright/test";
 import { CHIP_ROW } from "../../src/lib/chips.ts";
 import { THEME_KEY } from "../../src/lib/theme-key.ts";
-import { BESIDE_A_SCROLLBAR, entry, layOutEveryEntry, liveOutput } from "./helpers.ts";
+import { BESIDE_A_SCROLLBAR, entry, layOutEveryEntry, liveOutput, nextFrames } from "./helpers.ts";
 
 const topOf = (locator: Locator) => locator.evaluate((element) => element.getBoundingClientRect().top);
 // The place src/scripts/keep-place.ts saved in the history entry, once a scroll has ended.
 const savedPlace = (page: Page) => page.evaluate(() => (history.state as { place?: { id: string } } | null)?.place?.id);
-// Two animation frames: the browser draws the entries that came near the screen in between.
-const nextFrames = (page: Page) => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 
 test.describe("the cheat sheet", () => {
   test("loads without console errors or failed requests", async ({ page }) => {

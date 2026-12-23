@@ -54,7 +54,7 @@ frame itself, or keep such frames out of the tab order?
 Chosen option: "Scroll a frame that Tab focuses into view", because it fixes the gap in all three
 browsers and can't make anything in an example unreachable.
 
-`showFocusedFrame` in `src/scripts/live-output.ts` runs a task after each Tab or Shift+Tab keydown.
+`keepFocusInView` in `src/scripts/focus-in-view.ts` runs a task after each Tab or Shift+Tab keydown.
 When focus is then on a live output frame that is entirely outside the part of the screen left by
 the page's scroll padding, it calls `scrollIntoView({ block: "nearest" })`, which keeps the same
 padding.
@@ -83,11 +83,12 @@ Three tests in `test/e2e/accessibility.spec.ts` run in Chromium, Firefox and Web
   browsers at both sizes without the workaround.
 
 Both judge "in view" by the page's scroll padding, through `outOfView` in `test/e2e/helpers.ts`,
-the same rule `showFocusedFrame` uses, so a change to the padding moves both together.
+the same rule `keepFocusInView` uses, so a change to the padding moves both together.
 * "browsers still leave a frame that Tab focuses below the screen" checks the browser gap on a page
   without the site's styles and scripts. When it fails in one browser, that browser now scrolls on
-  its own: add it to `SCROLLS_ON_ITS_OWN` in the test and keep `showFocusedFrame`. Once all three
-  are in the list, remove `showFocusedFrame`, the test and the list.
+  its own: add it to `SCROLLS_ON_ITS_OWN` in the test and keep `keepFocusInView`. Once all three
+  are in the list, remove the test and the list, and keep `keepFocusInView` for as long as
+  [ADR 0029](0029-keep-the-element-tab-focuses-in-view-while-the-page-settles.md) needs it.
 
 ## Pros and Cons of the Options
 
