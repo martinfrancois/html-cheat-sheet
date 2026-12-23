@@ -10,7 +10,7 @@ with Astro and Tailwind and published at https://html.fmartin.ch.
 
 ## Commands
 
-- `pnpm install` installs the exact versions in `pnpm-lock.yaml`. Node 24, see `.nvmrc`; the pnpm
+- `pnpm install` installs the exact versions in `pnpm-lock.yaml`. Node 26, see `.nvmrc`; the pnpm
   version is the `packageManager` field in `package.json`.
 - `pnpm run dev` serves the page with live reload. Opening a file from the checkout no longer works;
   the page only exists after a build.
@@ -24,7 +24,7 @@ with Astro and Tailwind and published at https://html.fmartin.ch.
 
 - Use pnpm for every install and script, never npm or yarn. See
   [ADR 0011](docs/adr/0011-manage-packages-with-pnpm.md).
-- All code, scripts, and tests are TypeScript. Node 24 runs scripts and tests directly, so use only
+- All code, scripts, and tests are TypeScript. Node 26 runs scripts and tests directly, so use only
   erasable syntax.
 - Use a well-maintained, popular library for a solved problem instead of writing it here. See
   [Libraries](docs/agents/libraries.md) before adding code or a dependency.

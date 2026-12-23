@@ -21,7 +21,7 @@
     "format-examples": "node scripts/format-examples.ts"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "dependencies": {
     "@codemirror/lang-html": "6.4.12",

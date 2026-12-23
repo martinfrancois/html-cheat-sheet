@@ -21,7 +21,7 @@ A search box filters the entries and tolerates typos. The page follows your ligh
 
 A browser to use the page.
 
-Node.js 24 and [pnpm](https://pnpm.io) to build it; `package.json` names the pnpm version. The end-to-end tests also need Docker or Podman.
+Node.js 26 and [pnpm](https://pnpm.io) to build it; `package.json` names the pnpm version. The end-to-end tests also need Docker or Podman.
 
 ## Install
 

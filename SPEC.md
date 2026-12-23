@@ -345,7 +345,7 @@ Renovate keeps these packages current, so badges and links follow the data witho
 - An Astro static site. Entries are YAML files under `src/content/entries/`, and the content schema
   in `src/content.config.ts` fails the build when a field is missing or empty.
 - Tailwind CSS. Colors are theme tokens; nothing uses a one-off color.
-- All code, scripts and tests are TypeScript. Node 24 runs them directly, so they use only erasable
+- All code, scripts and tests are TypeScript. Node 26 runs them directly, so they use only erasable
   syntax.
 - pnpm for every install and script, never npm or yarn.
   [ADR 0011](docs/adr/0011-manage-packages-with-pnpm.md) records the choice.
