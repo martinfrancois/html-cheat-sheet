@@ -14,7 +14,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/build-service-worker.ts",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro sync && tsc --noEmit --runExternalCode",
     "test": "node --test \"test/*.test.ts\"",
     "test:e2e": "sh scripts/playwright.sh",
     "sync-spec": "node scripts/sync-spec.ts",
@@ -47,7 +47,7 @@
     "workbox-window": "7.4.1"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.12",
+    "@astrojs/ts-content-mapper": "0.2.1",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
@@ -55,7 +55,7 @@
     "fontaine": "1.1.1",
     "node-html-parser": "9.0.22",
     "shiki": "4.6.1",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "vite": "8.4.4",
     "workbox-build": "7.4.1",
     "yaml": "2.9.1"

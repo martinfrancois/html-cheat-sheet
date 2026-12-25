@@ -75,7 +75,7 @@ export const breakAtSeams: ShikiTransformer = {
 // Shiki writes "></" as one token where an element is empty, and "><" where a tag follows another,
 // so such a token is split before its "<" first.
 function keepClosingTags(tokens: ElementContent[]): ElementContent[] {
-  const split = tokens.flatMap((token) => {
+  const split = tokens.flatMap((token): ElementContent[] => {
     const parts = textOf(token).split(/(?<=.)(?=<\/$)|(?<=>)(?=<)/s);
     if (token.type !== "element" || token.children.length !== 1 || parts.length === 1) return [token];
     return parts.map((value) => ({ ...token, properties: { ...token.properties }, children: [{ type: "text" as const, value }] }));
@@ -156,7 +156,7 @@ export const keepAttributesTogether: ShikiTransformer = {
   line(line) {
     // Shiki puts the space before an attribute into the attribute's token, as " alt". The space
     // goes into a token of its own, so the line can still wrap there.
-    line.children = line.children.flatMap((token) => {
+    line.children = line.children.flatMap((token): ElementContent[] => {
       const [, space, rest] = textOf(token).match(/^(\s+)(\S.*)$/s) ?? [];
       if (token.type !== "element" || !space) return [token];
       return [space, rest!].map((value) => ({ ...token, children: [{ type: "text" as const, value }] }));

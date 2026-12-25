@@ -46,7 +46,7 @@ security fixes still skip it. The gate is the whole suite:
 
 * unit tests with `node --test`;
 * the build, including the content collection schema;
-* `astro check`;
+* type-checking with `pnpm run check`;
 * Playwright end-to-end tests of search, the theme toggle, Edit and Reset, live output, and offline
   use with the service worker update;
 * axe-core accessibility checks in both themes;
@@ -74,7 +74,7 @@ expected.
 ### Confirmation
 
 `renovate.json` turns on automerge for every update type, with no rule that holds back majors or
-Node. The CI workflow runs the unit tests, `astro check`, the build, and the Playwright suite in the
+Node. The CI workflow runs the unit tests, `pnpm run check`, the build, and the Playwright suite in the
 container image, and the branch protection on `main` requires those jobs to pass. A Renovate pull
 request that bumps `@playwright/test` also bumps the image tag. `docs/agents/testing.md` describes
 each layer and the snapshot update rule.
