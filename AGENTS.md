@@ -15,7 +15,8 @@ with Astro and Tailwind and published at https://html.fmartin.ch.
 - `pnpm run dev` serves the page with live reload. Opening a file from the checkout no longer works;
   the page only exists after a build.
 - `pnpm run build` writes the site to `dist/` and fails when an entry breaks the content schema.
-- `pnpm run check` type-checks the project with `astro check`.
+- `pnpm run check` type-checks the project (`astro sync && tsc --noEmit --runExternalCode` with
+  `@astrojs/ts-content-mapper`).
 - `pnpm test` runs the unit tests with `node --test`. `pnpm run test:e2e` runs the Playwright tests;
   run them in the Playwright container, see [Testing](docs/agents/testing.md).
 - `pnpm run sync-spec` regenerates `src/data/spec.json` from the HTML standard.
