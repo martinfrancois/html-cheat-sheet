@@ -66,8 +66,8 @@ importers:
         specifier: 4.3.5
         version: 4.3.5
       web-features:
-        specifier: 3.50.0
-        version: 3.50.0
+        specifier: 3.51.0
+        version: 3.51.0
       workbox-window:
         specifier: 7.4.1
         version: 7.4.1
@@ -3544,8 +3544,8 @@ packages:
   w3c-keyname@2.2.8:
     resolution: {integrity: sha512-dpojBhNsCNN7T82Tm7k26A6G9ML3NkhDsnw9n/eoxSRlVBB4CEtIQ/KTCLI2Fwf3ataSXRhYFkQi3SlnFwPvPQ==}
 
-  web-features@3.50.0:
-    resolution: {integrity: sha512-fCdpO289HrqPqVqJScta63XIu1MNXlSKK1luCy9M8so/GPfDchj4ZDBnYJoUKC2Tw4XlcWszo9eG/MhZA9a1Jw==}
+  web-features@3.51.0:
+    resolution: {integrity: sha512-cQ5ukSa2VlHO8aUog12K4oEJhAZwDLSI8yyD+7ig/f6wDDmf8MzbJbpjTga0O22LGuWJ1/EkMkH5Q+8bTdlfrg==}
 
   web-vitals@6.2.1:
     resolution: {integrity: sha512-rLcLXA2sx6+9dE88NHFubwTtGxpK4yYBLj6qHPdFoCaLr0cXGb4efOqtKLlm4loGA4OEKHIQKMKzZkKyOh5ctw==}
@@ -7254,7 +7254,7 @@ snapshots:
 
   w3c-keyname@2.2.8: {}
 
-  web-features@3.50.0: {}
+  web-features@3.51.0: {}
 
   web-vitals@6.2.1: {}
 
