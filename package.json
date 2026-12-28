@@ -37,7 +37,7 @@
     "@webref/elements": "2.9.2",
     "astro": "7.5.2",
     "bowser": "2.15.1",
-    "browserslist": "4.29.6",
+    "browserslist": "4.30.0",
     "caniuse-lite": "1.0.30001835",
     "codemirror": "6.0.2",
     "marked": "18.4.2",
