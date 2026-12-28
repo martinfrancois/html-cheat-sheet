@@ -22,9 +22,15 @@ for (const colorScheme of ["light", "dark"] as const) {
         test(`entry ${id}`, async ({ page }) => {
           await page.goto("/");
           await fontsReady(page);
-          // A screenshot of an element taller than the viewport would otherwise show the sticky
-          // header wherever the scroll position left it.
-          await page.addStyleTag({ content: "body > header { position: static !important; }" });
+          // Keep the sticky header and the back-to-top link out of the entry. The scroll padding
+          // reserved for them would push the start of a tall entry above the viewport.
+          await page.addStyleTag({
+            content: `
+              body > header { position: static !important; }
+              .to-top { display: none !important; }
+              html { scroll-padding: 0 !important; }
+            `,
+          });
           const article = entry(page, id);
           const examples = await article.locator("[data-example]").evaluateAll((figures) => figures.map((figure) => figure.id));
           for (const example of examples) await liveOutput(page, example);
