@@ -69,14 +69,9 @@ const chapters = chapterNumbers
     return { section: number, title: entry ? text(entry.querySelector("a")!).replace(number, "").trim() : number };
   });
 
-// The standard's attribute index links these rows to another attribute's definition (tabindex,
-// id). Each entry holds the wrong link and the right one. The script stops when the index no
-// longer has the wrong link, so the correction is removed once the standard fixes it.
-const INDEX_CORRECTIONS: Record<string, { wrong: string; right: string }> = {
-  headingoffset: { wrong: "interaction.html#attr-tabindex", right: "sections.html#attr-headingoffset" },
-  headingreset: { wrong: "interaction.html#attr-tabindex", right: "sections.html#attr-headingreset" },
-  slot: { wrong: "dom.html#the-id-attribute", right: "dom.html#attr-slot" },
-};
+// If an index row links to the wrong definition, record both links here. The script stops
+// when the index changes so we can remove the correction once the standard fixes the link.
+const INDEX_CORRECTIONS: Record<string, { wrong: string; right: string }> = {};
 
 const globalAttributes: Item[] = [];
 for (const row of (await specPage("indices.html")).getElementById("attributes-1")!.querySelectorAll("tbody tr")) {
