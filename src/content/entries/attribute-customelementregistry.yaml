@@ -6,6 +6,7 @@ notes:
   - Put the attribute in the HTML. Adding or removing it later doesn't change the registry.
 examples:
   - title: A shop adds the price per mug where supported
+    compat: [api.CustomElementRegistry.initialize]
     code: |
       <div id="shop" customelementregistry>
         <pack-price>6 mugs for $30</pack-price>

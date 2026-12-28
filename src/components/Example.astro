@@ -41,6 +41,8 @@ const compatLabel = (key: string) => {
   // A DOM event, such as api.Element.contextmenu_event, is named the way JavaScript listens for it.
   const event = key.match(/^api\.\w+\.(\w+)_event$/)?.[1];
   if (event) return `${event} event`;
+  // A key doesn't say whether an API member is a method, so a method is named here.
+  if (key === "api.CustomElementRegistry.initialize") return "initialize()";
   const rule = key.match(/^css\.at-rules\.([\w-]+)$/)?.[1];
   if (rule) return `@${rule}`;
   const [, kind, name, sub] = key.match(/^html\.(elements|global_attributes)\.([^.]+)(?:\.(.+))?$/) ?? [];
