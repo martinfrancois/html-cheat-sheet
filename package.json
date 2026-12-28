@@ -35,7 +35,7 @@
     "@mdn/browser-compat-data": "8.1.14",
     "@tailwindcss/vite": "4.3.5",
     "@webref/elements": "2.9.2",
-    "astro": "7.5.2",
+    "astro": "7.5.3",
     "bowser": "2.15.1",
     "browserslist": "4.30.0",
     "caniuse-lite": "1.0.30001835",
