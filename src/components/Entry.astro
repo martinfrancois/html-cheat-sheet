@@ -31,7 +31,12 @@ const titleNames = entry.kind === "attribute" ? entry.names : entry.elements.map
             <>
               {index > 0 && <span class="text-muted">, </span>}
               {entry.kind === "attribute" ? (
-                <span>{name}</span>
+                // The longest name exceeds the column at 320 px. Let it wrap between words.
+                name === "customelementregistry" ? (
+                  <span>customelement<wbr />registry</span>
+                ) : (
+                  <span>{name}</span>
+                )
               ) : (
                 <span class="whitespace-nowrap">
                   <span class="text-accent">&lt;</span>

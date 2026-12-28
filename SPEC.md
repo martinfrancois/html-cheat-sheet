@@ -81,9 +81,9 @@ Non-goals:
 ## 4. Coverage
 
 - `src/data/spec.json` is the list of what the page covers. `pnpm run sync-spec` generates it from
-  the standard, HTML-AAM and `@webref/elements`; nothing else changes it. On 2026-10-29 it holds
-  115 elements (the 113 of the standard plus `<svg>` and `<math>`), 33 global attributes and 29
-  obsolete elements, 177 names in all.
+  the standard, HTML-AAM and `@webref/elements`; nothing else changes it. On 2026-12-28 it holds
+  115 elements (the 113 of the standard plus `<svg>` and `<math>`), 34 global attributes and 29
+  obsolete elements, 178 names in all.
 - Every name MUST appear in exactly one entry. An entry covers one element, a few elements that
   only make sense together, or one global attribute.
 - The event handler attributes share one entry, `on*`, and the custom data attributes share one,

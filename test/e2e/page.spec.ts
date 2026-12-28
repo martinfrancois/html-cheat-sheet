@@ -139,6 +139,16 @@ test.describe("the cheat sheet", () => {
     await expect(output.locator("#result")).toHaveText("You chose: delete");
   });
 
+  test("the shop adds the unit price only where the parser supports customelementregistry", async ({ page }) => {
+    await page.setContent("<div customelementregistry></div>");
+    const supported = await page.locator("div").evaluate((el) => "customElementRegistry" in el && el.customElementRegistry === null);
+    await page.goto("/");
+    const output = await liveOutput(page, "attribute-customelementregistry-example-1");
+    const price = output.locator("pack-price");
+    await expect(price).toHaveText(supported ? "6 mugs for $30 ($5 each)" : "6 mugs for $30");
+    expect(await price.evaluate(() => customElements.get("pack-price") === undefined)).toBe(true);
+  });
+
   // Each <iframe> in the page costs a browsing context while it loads: docs/adr/0012.
   test("creates a live output frame only when its example nears the screen", async ({ page }) => {
     await page.goto("/");

@@ -1,0 +1,25 @@
+attribute:
+  name: customelementregistry
+  summary: Leaves this element and its contents out of the page's custom element registry. A registry pairs each custom element name with the code that defines it.
+notes:
+  - Call `initialize()` on a separate registry to give this part of the page its own definitions.
+  - Put the attribute in the HTML. Adding or removing it later doesn't change the registry.
+examples:
+  - title: A shop adds the price per mug where supported
+    code: |
+      <div id="shop" customelementregistry>
+        <pack-price>6 mugs for $30</pack-price>
+      </div>
+      <script>
+        const shop = document.querySelector("#shop");
+        if (shop.customElementRegistry === null) {
+          const registry = new CustomElementRegistry();
+          class PackPrice extends HTMLElement {
+            connectedCallback() {
+              this.textContent = "6 mugs for $30 ($5 each)";
+            }
+          }
+          registry.define("pack-price", PackPrice);
+          registry.initialize(shop);
+        }
+      </script>

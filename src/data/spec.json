@@ -878,6 +878,10 @@
       "href": "https://html.spec.whatwg.org/multipage/interaction.html#attr-contenteditable"
     },
     {
+      "name": "customelementregistry",
+      "href": "https://html.spec.whatwg.org/multipage/custom-elements.html#the-customelementregistry-attribute"
+    },
+    {
       "name": "dir",
       "href": "https://html.spec.whatwg.org/multipage/dom.html#attr-dir"
     },
