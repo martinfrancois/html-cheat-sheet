@@ -53,7 +53,7 @@
     "@types/node": "26.6.12",
     "axe-core": "4.14.1",
     "fontaine": "1.1.1",
-    "node-html-parser": "9.0.22",
+    "node-html-parser": "9.0.23",
     "shiki": "4.8.2",
     "typescript": "7.1.2",
     "vite": "8.4.5",
