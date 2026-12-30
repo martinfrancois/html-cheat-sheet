@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a wrong entry, broken example or page bug.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: Which HTML element, attribute or page feature is affected, what you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How to see the issue on html.fmartin.ch or locally.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, version, operating system and theme (light or dark).
