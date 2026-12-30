@@ -89,9 +89,18 @@ test.describe("the cheat sheet", () => {
       const entry = page.locator("article[data-entry]").nth(60);
       await entry.evaluate((article) => article.scrollIntoView());
       await expect.poll(() => savedPlace(page)).toBeDefined();
-      const before = await topOf(entry);
+      const before = await entry.evaluate((article) => ({ id: article.id, top: article.getBoundingClientRect().top }));
       await page.reload();
-      await expect.poll(async () => Math.abs((await topOf(entry)) - before)).toBeLessThan(2);
+      // After a reload WebKit can stay busy for longer than the usual five seconds before it answers
+      // the test. Check the position on each frame in the page, and allow more time.
+      await page.waitForFunction(
+        ({ id, top }) => {
+          const article = document.getElementById(id);
+          return article !== null && Math.abs(article.getBoundingClientRect().top - top) < 2;
+        },
+        before,
+        { timeout: 15_000 },
+      );
     });
   }
 
