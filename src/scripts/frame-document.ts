@@ -53,6 +53,23 @@ const frameScript = `<script>(() => {
   addEventListener("blur", reportFocus);
 })();<\/script>`;
 
+// A comment, a whole element whose content is text, or a single tag with its quoted values. Looking
+// at these keeps a "</body>" inside a comment, script or attribute from counting as the closing tag.
+const token = /<!--[\s\S]*?-->|<(script|style|textarea|title)(?=[\s/>])(?:"[^"]*"|'[^']*'|[^"'>])*>[\s\S]*?<\/\1\s*>|<\/?[a-z](?:"[^"]*"|'[^']*'|[^"'>])*>/gi;
+
+// Puts chunk before the first of these closing tags that the document has, or at the end.
+function beforeClose(html: string, chunk: string, closes: RegExp[]): string {
+  const tokens = [...html.matchAll(token)];
+  const close = closes.map((tag) => tokens.find(([text]) => tag.test(text))).find((found) => found);
+  const at = close?.index ?? html.length;
+  return html.slice(0, at) + chunk + html.slice(at);
+}
+
+function hasCrossorigin(tag: string): boolean {
+  const names = tag.replace(/=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+)/g, "= ");
+  return /[\s/]crossorigin[\s=/>]/i.test(names);
+}
+
 // Builds the frame document: the example as written, plus the page's light or dark choice.
 // The example keeps the browser's default styles; only color-scheme is set, so a dark page
 // shows the browser's dark defaults.
@@ -61,12 +78,18 @@ export function frameDocument(code: string, scheme: "light" | "dark"): string {
   // another site's, and a <track> only loads from another site when its media element asks with
   // CORS. The site sends Access-Control-Allow-Origin: *, as GitHub Pages does (astro.config.ts).
   // The shown code stays as a real page writes it, without crossorigin.
-  const media = /<track[\s>]/i.test(code) ? code.replace(/<(video|audio)(?=[\s>])/gi, "<$1 crossorigin") : code;
+  // A <video> or <audio> that already has crossorigin keeps the one the example wrote.
+  const media = /<track[\s>]/i.test(code)
+    ? code.replace(token, (tag) => (/^<(?:video|audio)[\s>]/i.test(tag) && !hasCrossorigin(tag) ? tag.replace(/^<\w+/, "$& crossorigin") : tag))
+    : code;
   // Links open in a new tab instead of replacing the example, unless the example sets its own <base>.
   const base = /<base[\s>]/i.test(code) ? "" : '<base target="_blank">';
   // A whole document gets the <base> right after its <head> or <html> start tag, where the parser
   // takes it without an error; a fragment gets a doctype and the <base> in front.
   const start = [/<head(?:\s[^>]*)?>/i, /<html(?:\s[^>]*)?>/i].find((tag) => tag.test(media));
   const page = start ? media.replace(start, (tag) => tag + base) : `<!doctype html>${base}${media}`;
-  return `${page}<style>:root { color-scheme: ${scheme} }</style>${frameScript}`;
+  // A full document ends with </html>. Style and script belong inside it, or the parser moves them.
+  const style = `<style>:root { color-scheme: ${scheme} }</style>`;
+  const withStyle = beforeClose(page, style, [/^<\/head\s*>/i, /^<\/body\s*>/i, /^<\/html\s*>/i]);
+  return beforeClose(withStyle, frameScript, [/^<\/body\s*>/i, /^<\/html\s*>/i]);
 }
