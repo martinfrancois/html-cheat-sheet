@@ -14,7 +14,7 @@ The rebuilt cheat sheet needs a list of every HTML element, spec and MDN links, 
 Baseline status, search, syntax highlighting, an editor, offline caching, analytics, and Markdown in
 entry text. Each of these looks small enough to write by hand, and each hand-written version would
 need its own fixes and updates. martinfrancois set the rule on 2026-10-28: "please follow best
-practices and dont hand roll things for which there are well maintained and popular libraries".
+practices and don't hand-roll things for which there are well-maintained and popular libraries".
 Which library covers each concern, and when is code written here allowed?
 
 ## Decision Drivers
