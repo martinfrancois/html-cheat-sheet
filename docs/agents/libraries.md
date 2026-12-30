@@ -9,8 +9,8 @@ The current choice for each concern is in
 
 ## Rules
 
-This is a standing rule from martinfrancois: "please follow best practices and dont hand roll things
-for which there are well maintained and popular libraries".
+This is a standing rule from martinfrancois: "please follow best practices and don't hand-roll things
+for which there are well-maintained and popular libraries".
 
 - For a solved problem, use a well-maintained, popular library instead of writing it here. Check
   recent releases, open issues, weekly downloads, and the license.
