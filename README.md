@@ -53,7 +53,6 @@ pnpm run test:e2e  # Playwright in the official container: behaviour, accessibil
 
 ## Limitations
 
-- The coverage test stays a to-do until every element and global attribute has its entry.
 - A few examples link to other sites. Following those links needs a network connection; nothing else on the page does once it has been opened.
 
 ## Third-party code
