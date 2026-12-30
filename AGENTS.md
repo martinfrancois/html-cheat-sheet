@@ -43,6 +43,8 @@ with Astro and Tailwind and published at https://html.fmartin.ch.
   [Design decisions](docs/agents/design-decisions.md).
 - When a user corrects a repeatable mistake or states a useful repository preference, update the
   relevant page under `docs/agents/` in the same change. Keep this file short.
+- Outside contributors follow [CONTRIBUTING.md](CONTRIBUTING.md); see
+  [Default workflow](docs/agents/default-workflow.md#commits-and-pull-requests).
 
 ## Agent skills
 

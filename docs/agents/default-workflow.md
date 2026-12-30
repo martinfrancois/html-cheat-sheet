@@ -62,6 +62,10 @@ instead.
 
 ## Commits and pull requests
 
+- For outside contributions, follow [CONTRIBUTING.md](../../CONTRIBUTING.md): small fixes need no
+  issue, existing issues must be claimed with `/take` on a line of its own and assigned before
+  opening a pull request, and new features start in GitHub Discussions (Ideas) and wait for an
+  approved issue.
 - Write the commit subject as a plain imperative sentence, such as "Bundle Roboto Mono for offline
   code cells". No Conventional Commits prefix, no AI attribution trailers.
 - Keep each commit understandable on its own, with its tests and docs in the same commit.

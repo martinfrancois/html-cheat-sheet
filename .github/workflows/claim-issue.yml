@@ -1,0 +1,30 @@
+name: Claim issue
+
+# `/take` on an issue assigns it to the commenter and `/untake` gives it up;
+# see "Solve an issue" in CONTRIBUTING.md. The logic lives in martinfrancois/.github.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  claim:
+    permissions:
+      issues: write
+      pull-requests: read
+    uses: martinfrancois/.github/.github/workflows/claim-issue.yml@0ced3c2b8b17c53f6e0dcb6c0733f2de5c01a58b # v1.6.0
+    with:
+      max-open-claims: 3
+
+  cleanup:
+    needs: claim
+    if: needs.claim.outputs.claimed == 'true'
+    permissions:
+      issues: read
+      pull-requests: write
+    uses: martinfrancois/.github/.github/workflows/pr-claim-check.yml@0ced3c2b8b17c53f6e0dcb6c0733f2de5c01a58b # v1.6.0
+    with:
+      cleanup-only: true
+      delete-resolved: true
