@@ -340,13 +340,6 @@
     border-color: var(--ink);
   }
 
-  .control[aria-pressed="true"],
-  .control[aria-checked="true"] {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
-  }
-
   .astro-code,
   .cm-editor {
     font-family: var(--font-mono);
