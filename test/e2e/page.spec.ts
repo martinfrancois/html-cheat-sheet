@@ -575,6 +575,17 @@ test.describe("search", () => {
     await expect(page.getByRole("search").getByLabel("Search elements and attributes")).toBeVisible();
   });
 
+  test("searches link labels and replacements without indexing link targets", async ({ page }) => {
+    await page.goto("/");
+    const search = page.getByLabel("Search elements and attributes");
+    await search.fill("WCAG");
+    await expect(entry(page, "attr-draggable")).toBeVisible();
+    await search.fill("https");
+    await expect(entry(page, "attr-draggable")).toBeHidden();
+    await search.fill("prefers-reduced-motion");
+    await expect(entry(page, "marquee")).toBeVisible();
+  });
+
   test("filters entries and tolerates a typo", async ({ page }) => {
     await page.goto("/");
     await page.getByLabel("Search elements and attributes").fill("dialgo");

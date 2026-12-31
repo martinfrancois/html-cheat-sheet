@@ -17,7 +17,7 @@ const shared = several && entry.elements.every((element) => facts(element) === f
 const titleNames = entry.kind === "attribute" ? entry.names : entry.elements.map((element) => element.name);
 ---
 
-<article id={entry.id} class="entry relative grid gap-5" data-entry data-search={JSON.stringify(entry.search)}>
+<article id={entry.id} class="entry relative grid gap-5" data-entry data-search={entry.search}>
   {
     // Deep links by element name, such as #strong, for entries about several elements. Absolutely
     // placed, so they take no grid cell and add no gap.

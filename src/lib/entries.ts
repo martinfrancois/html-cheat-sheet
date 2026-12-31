@@ -71,8 +71,7 @@ export interface EntryView {
   mdn?: string;
   spec: { href: string; section?: string | null };
   examples: ExampleView[];
-  // What the search box matches: names weigh most, then attribute names, then descriptions.
-  search: { names: string[]; attributes: string[]; text: string };
+  search: string;
 }
 
 export interface ChapterView {
@@ -137,11 +136,13 @@ function toView(entry: CollectionEntry<"entries">): EntryView {
     mdn: mdnUrl(attributeName ? attributeCompatKey(attributeName) : elementCompatKey(elements[0]!.name)),
     spec: { href: spec.href, section: spec.section },
     examples,
-    search: {
-      names: attributeName ? [attributeName] : elements.map((element) => element.name),
-      attributes: data.attributes.map((attribute) => attribute.name),
-      text: [data.attribute?.summary, ...(data.elements ?? []).map((element) => element.summary), ...(data.notes ?? [])].filter(Boolean).join(" ").replace(/[`*]/g, ""),
-    },
+    search: [
+      ...(attributeName ? [attributeName] : elements.map((element) => element.name)),
+      ...data.attributes.map((attribute) => attribute.name),
+      ...[data.attribute?.summary, ...(data.elements ?? []).map((element) => element.summary), ...(data.notes ?? []), data.replacement]
+        .filter((text): text is string => typeof text === "string")
+        .map((text) => plain(inline(text))),
+    ].join(" "),
   };
 }
 
