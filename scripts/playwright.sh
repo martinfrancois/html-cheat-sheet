@@ -13,7 +13,11 @@ if [ "${1:-}" = "--" ]; then shift; fi
 
 version=$(node -p 'require("@playwright/test/package.json").version')
 image="mcr.microsoft.com/playwright:v${version}-noble"
-engine=$(command -v docker || command -v podman)
+engine=$(command -v docker || command -v podman || true)
+if [ -z "$engine" ]; then
+  echo "pnpm run test:e2e requires Docker or Podman. Install one and see docs/agents/testing.md for setup." >&2
+  exit 1
+fi
 root=$(pwd)
 
 # :Z gives the container access on SELinux hosts; it is ignored elsewhere. Podman's default limit
