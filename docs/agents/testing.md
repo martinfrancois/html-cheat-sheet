@@ -25,9 +25,9 @@ Don't add a test framework.
 ## The Playwright container
 
 Run the Playwright tests in the official Playwright image whose tag matches the `@playwright/test`
-version in `package.json`, such as `mcr.microsoft.com/playwright:v1.64.1-noble` for 1.64.1. CI uses
-the same image. Fonts and browser builds differ between machines, so a snapshot taken outside the
-image will not match.
+version in `package.json`: `mcr.microsoft.com/playwright:v<version>-noble`. CI uses the same image.
+Fonts and browser builds differ between machines, so a snapshot taken outside the image will not
+match.
 
 - Install Docker or Podman, run `pnpm install` on your machine, then `pnpm run test:e2e`.
   `scripts/playwright.sh` starts the matching image with the checkout mounted and runs the tests
