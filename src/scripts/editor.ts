@@ -19,7 +19,7 @@ const theme = EditorView.theme({
   ".cm-content": { padding: "0.75rem", caretColor: "var(--code-ink)" },
   ".cm-line": { padding: "0" },
   ".cm-cursor": { borderLeftColor: "var(--code-ink)" },
-  "&.cm-focused": { outline: "3px solid var(--focus)", outlineOffset: "2px" },
+  "&.cm-focused": { outline: "var(--focus-width) solid var(--focus)", outlineOffset: "var(--focus-offset)" },
   ".cm-selectionBackground, &.cm-focused .cm-selectionBackground": { backgroundColor: "color-mix(in srgb, var(--focus) 30%, transparent)" },
 });
 
