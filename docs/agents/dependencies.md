@@ -2,13 +2,13 @@
 
 ## Scope
 
-Adding, pinning, and updating npm packages, the Node version, GitHub Actions, and the Playwright
-container image. Renovate does the updates; `renovate.json` holds its configuration.
+Adding, pinning, and updating npm packages, the Node version, and GitHub Actions. Renovate does the
+updates; `renovate.json` holds its configuration.
 
 ## Rules
 
 - Pin every dependency to an exact version in `package.json`, with no `^` or `~`. Pin GitHub Actions
-  to a commit SHA with the version in a comment, and container images to an exact tag.
+  to a commit SHA with the version in a comment.
 - Use pnpm, never npm or yarn ([ADR 0011](../adr/0011-manage-packages-with-pnpm.md)). Commit
   `pnpm-lock.yaml` with every dependency change. `package.json` pins the pnpm version in
   `packageManager`; Renovate updates it like any other dependency.
@@ -25,8 +25,9 @@ container image. Renovate does the updates; `renovate.json` holds its configurat
 - Whatever the page loads at runtime is bundled into the build. The only third-party request the
   page makes is analytics, see
   [ADR 0013](../adr/0013-measure-usage-and-web-vitals-with-cookieless-posthog.md).
-- The Playwright container tag and the `@playwright/test` version move together, in one pull
-  request. Visual snapshots depend on that match, see [Testing](testing.md).
+- `scripts/playwright.sh` builds the Playwright container tag from the installed `@playwright/test`
+  version, so never pin the tag anywhere else. Visual snapshots depend on that match, see
+  [Testing](testing.md).
 - The `.nvmrc` Node version and the `engines` field in `package.json` describe the same Node major.
 
 ## Automerge
