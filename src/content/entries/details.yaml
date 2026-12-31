@@ -2,6 +2,8 @@ elements:
   - name: details
     summary: A section that people open and close. Only its `<summary>` shows until someone opens it, with no JavaScript needed.
   - name: summary
+    # The list item marker is the disclosure triangle next to the label.
+    display: list-item
     summary: The label of a `<details>` that always shows. Clicking it opens and closes the rest. Without one, browsers show "Details".
 attributes:
   - name: open
