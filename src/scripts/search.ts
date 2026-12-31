@@ -1,12 +1,6 @@
 import uFuzzy from "@leeoniya/ufuzzy";
 import { track } from "./analytics.ts";
 
-interface Searchable {
-  names: string[];
-  attributes: string[];
-  text: string;
-}
-
 // Filters the entries with uFuzzy, the library fmartin.ch uses too. intraMode 1 allows one typo
 // per word, so "dialgo" still finds <dialog>.
 export function setupSearch(): void {
@@ -18,10 +12,7 @@ export function setupSearch(): void {
   const indexItems = [...document.querySelectorAll<HTMLElement>("[data-index-entry]")];
   const indexChapters = [...document.querySelectorAll<HTMLElement>("[data-index-chapter]")];
   const fuzzy = new uFuzzy({ intraMode: 1 });
-  const haystack = entries.map((entry) => {
-    const { names, attributes, text } = JSON.parse(entry.dataset.search ?? "{}") as Searchable;
-    return [...names, ...attributes, text].join(" ").toLowerCase();
-  });
+  const haystack = entries.map((entry) => (entry.dataset.search ?? "").toLowerCase());
   // Every word must match somewhere in the entry, in any order.
   const matching = (query: string) => {
     let result: Set<number> | undefined;

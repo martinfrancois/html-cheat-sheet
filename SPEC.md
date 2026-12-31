@@ -192,6 +192,9 @@ A sentence that only says there is a difference is not enough.
 - Typing filters the entries. Search tolerates one typo per word, so "dialgo" finds `<dialog>`.
   Every word must match somewhere in an entry, in any order. Angle brackets and slashes are
   ignored, so `<dialog>` works too.
+- Search covers an entry's element and attribute names, summaries and notes, and what to use
+  instead of an obsolete element. It matches the text the reader sees, not the address behind a
+  link.
 - Index rows and chapters without a match are hidden. A status line says how many entries match,
   or that nothing matches. Clearing the box shows everything again.
 - The `/` key focuses the search box when the reader isn't typing somewhere else. The page declares
