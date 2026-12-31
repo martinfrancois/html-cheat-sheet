@@ -13,7 +13,7 @@ export interface Support {
   missing: string[];
 }
 
-type Statement = { version_added: string | boolean | null; flags?: unknown; prefix?: string; alternative_name?: string; partial_implementation?: boolean };
+type Statement = { version_added: string | boolean | null; version_removed?: boolean | string; flags?: unknown; prefix?: string; alternative_name?: string; partial_implementation?: boolean };
 
 // Compat data browser name to browserslist name.
 const BROWSERSLIST: Record<string, string> = {
@@ -48,8 +48,10 @@ function compatOf(key: string): Record<string, Statement | Statement[]> | undefi
 export const withoutOrEarlier = <T extends string | undefined>(value: T): T => value?.replace(/^≤/, "") as T;
 
 // The first version with full, unprefixed, unflagged support, or undefined when there is none.
-function firstVersion(support: Statement | Statement[] | undefined): string | undefined {
-  const full = [support ?? []].flat().find((statement) => !statement.flags && !statement.prefix && !statement.alternative_name && !statement.partial_implementation);
+export function firstVersion(support: Statement | Statement[] | undefined): string | undefined {
+  const full = [support ?? []].flat().find((statement) =>
+    !statement.version_removed && statement.version_added !== false && statement.version_added !== null &&
+    statement.version_added !== "preview" && !statement.flags && !statement.prefix && !statement.alternative_name && !statement.partial_implementation);
   const added = full?.version_added;
   if (added === true) return "0";
   if (typeof added !== "string" || added === "preview") return undefined;
