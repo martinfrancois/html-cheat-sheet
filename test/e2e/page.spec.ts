@@ -978,6 +978,21 @@ test.describe("analytics", () => {
     await blocked;
     expect(problems).toEqual([]);
   });
+
+  // docs/adr/0013: the page works the same when the bundled PostHog chunk can't load. A failed
+  // dynamic import must not leave keepError attached or let track() reject unhandled.
+  test("cleans up error listeners when the bundled PostHog chunk fails to load", async ({ page }) => {
+    const problems: string[] = [];
+    page.on("pageerror", (error) => problems.push(String(error)));
+    await withKey(page);
+    await page.route(/\/_astro\/module\.[\w-]+\.js$/, (route) => route.abort());
+    const chunkBlocked = page.waitForRequest(/\/_astro\/module\.[\w-]+\.js$/);
+    await useThePage(page);
+    await chunkBlocked;
+    // Two frames, so an unhandled rejection from the failed import has time to surface.
+    await nextFrames(page);
+    expect(problems).toEqual([]);
+  });
 });
 
 test.describe("copying an example", () => {

@@ -55,7 +55,13 @@ function load(): Promise<PostHog | undefined> {
     });
     sendEarlyErrors(posthog);
     return posthog;
-  });
+  })
+    .catch(() => {
+      // The bundled posthog-js chunk may not load (a content blocker, or an offline visit before
+      // precaching finishes), and the page must still work the same: docs/adr/0013.
+      sendEarlyErrors(undefined);
+      return undefined;
+    });
   return client;
 }
 
