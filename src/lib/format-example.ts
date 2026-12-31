@@ -22,18 +22,23 @@ const PHRASING = new Set(
 // Elements whose line breaks are part of their content.
 const PRESERVES_LINES = new Set(["pre", "textarea", "script", "style", "template", "svg", "math"]);
 
+// Of these, the ones whose content is only text, so a start tag inside is no element.
+const HOLDS_RAW_TEXT = new Set(["textarea", "script", "style"]);
+
 const indentOf = (line: string) => line.length - line.trimStart().length;
 
 // One pass: joins the first start tag split over several lines, or the first element with only
 // phrasing content, that fits on one line. Returns undefined when nothing joins.
 function joinOnce(lines: string[]): string[] | undefined {
+  const preserved = preservedLines(lines);
   for (let start = 0; start < lines.length; start++) {
+    if (preserved.has(start)) continue;
     const line = lines[start]!;
     const indent = " ".repeat(indentOf(line));
     // A start tag whose attributes go on the following lines.
     if (/^\s*<[a-z][a-z0-9-]*\s*$/.test(line)) {
       const end = lines.findIndex((candidate, index) => index > start && candidate.trimEnd().endsWith(">"));
-      if (end < 0) continue;
+      if (end < 0 || lines.slice(start, end + 1).some((_, i) => preserved.has(start + i))) continue;
       const joined = indent + lines.slice(start, end + 1).map((part) => part.trim()).join(" ");
       if (joined.length <= CODE_LINE) return [...lines.slice(0, start), joined, ...lines.slice(end + 1)];
       continue;
@@ -42,7 +47,7 @@ function joinOnce(lines: string[]): string[] | undefined {
     const name = line.match(/^\s*<([a-z][a-z0-9-]*)\b[^<>]*>$/)?.[1];
     if (!name || PRESERVES_LINES.has(name)) continue;
     const end = lines.findIndex((candidate, index) => index > start && indentOf(candidate) === indent.length && candidate.trim() === `</${name}>`);
-    if (end < 0) continue;
+    if (end < 0 || lines.slice(start, end + 1).some((_, i) => preserved.has(start + i))) continue;
     const content = lines.slice(start + 1, end).map((part) => part.trim());
     // Inner elements join first, so a child still spread over lines waits for its own turn.
     if (content.some((part) => part.startsWith("</"))) continue;
@@ -54,19 +59,41 @@ function joinOnce(lines: string[]): string[] | undefined {
   return undefined;
 }
 
-// The lines inside an element whose line breaks are content, such as a <pre> or a <script>.
+// The lines inside an element whose line breaks are content, such as a <pre> or a <script>, up to
+// the one with its end tag.
 export function preservedLines(lines: string[]): Set<number> {
   const preserved = new Set<number>();
+  const text = lines.join("\n");
+  const lineAt = (offset: number) => text.slice(0, offset).split("\n").length - 1;
+  const preserve = (from: number, to: number) => {
+    for (let index = lineAt(from) + 1; index <= lineAt(to); index++) preserved.add(index);
+  };
+  const tags = /<!--[\s\S]*?-->|<(\/?)([a-z][a-z0-9-]*)\b(?:"[^"]*"|'[^']*'|[^<>"'])*>/g;
   let open: string | undefined;
-  lines.forEach((line, index) => {
-    if (open) {
-      preserved.add(index);
-      if (line.includes(`</${open}>`)) open = undefined;
-      return;
+  let start = 0;
+  let depth = 0;
+  for (let tag = tags.exec(text); tag; tag = tags.exec(text)) {
+    const [whole, closing, name] = tag;
+    if (!name) continue;
+    if (closing) {
+      if (name !== open || --depth > 0) continue;
+      preserve(start, tag.index);
+      open = undefined;
+    } else if (whole.endsWith("/>") && [name, open].some((element) => element === "svg" || element === "math")) {
+      // In SVG and MathML, such an element has no end tag.
+      continue;
+    } else if (HOLDS_RAW_TEXT.has(name)) {
+      const end = text.indexOf(`</${name}>`, tags.lastIndex);
+      if (!open) preserve(tags.lastIndex, end < 0 ? text.length : end);
+      if (end < 0) break;
+      tags.lastIndex = end;
+    } else if (open ? name === open : PRESERVES_LINES.has(name)) {
+      if (!open) start = tags.lastIndex;
+      open = name;
+      depth++;
     }
-    const name = line.match(/<([a-z][a-z0-9-]*)\b/)?.[1];
-    if (name && PRESERVES_LINES.has(name) && !line.includes(`</${name}>`)) open = name;
-  });
+  }
+  if (open) preserve(start, text.length);
   return preserved;
 }
 
