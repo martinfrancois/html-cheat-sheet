@@ -32,7 +32,8 @@ container image. Renovate does the updates; `renovate.json` holds its configurat
 ## Automerge
 
 Renovate merges every update on its own once CI passes: major, minor, and patch, npm packages,
-Node, GitHub Actions, and the Playwright image. The test suite is the gate, see
+Node and GitHub Actions. The Playwright image tag follows the installed
+`@playwright/test` version automatically. The test suite is the gate, see
 [ADR 0008](../adr/0008-automerge-every-dependency-update-that-passes-ci.md).
 
 - This is a deliberate exception for this repository. Don't hold back a major update for manual

@@ -40,8 +40,8 @@ Chosen option: "Automerge every update that passes CI", because the tests are th
 repository, and a test suite that catches a broken major update protects the page better than a
 reviewer skimming release notes.
 
-Renovate merges every update once CI passes: major, minor, and patch, npm packages, Node, GitHub
-Actions, and the Playwright container image. The 7-day minimum release age still applies, and
+Renovate merges every update once CI passes: major, minor, and patch, npm packages, Node and GitHub
+Actions. The 7-day minimum release age still applies, and
 security fixes still skip it. The gate is the whole suite:
 
 * unit tests with `node --test`;
@@ -54,7 +54,7 @@ security fixes still skip it. The gate is the whole suite:
 
 The Playwright tests run inside the official Playwright container image whose tag matches the
 `@playwright/test` version, in CI and locally with Docker or Podman, so snapshots are pixel-stable
-across machines. Renovate updates the image tag and the npm package in the same pull request.
+across machines. The launcher derives the image tag from the installed npm package version.
 
 When an update changes rendering, the snapshot test fails and the pull request waits. Whoever updates
 the snapshots must look at the diff images first and say in the pull request why the change is
@@ -76,7 +76,7 @@ expected.
 `renovate.json` turns on automerge for every update type, with no rule that holds back majors or
 Node. The CI workflow runs the unit tests, `pnpm run check`, the build, and the Playwright suite in the
 container image, and the branch protection on `main` requires those jobs to pass. A Renovate pull
-request that bumps `@playwright/test` also bumps the image tag. `docs/agents/testing.md` describes
+request that bumps `@playwright/test` changes the image used on the next run. `docs/agents/testing.md` describes
 each layer and the snapshot update rule.
 
 ## Pros and Cons of the Options

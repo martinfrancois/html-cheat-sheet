@@ -54,7 +54,8 @@ image will not match.
 - Playwright's WebKit gives a route no body for a request whose body is a Blob, such as PostHog's
   `sendBeacon` when the page is hidden. The web vitals test turns those Blobs into bytes, see
   [ADR 0013](../adr/0013-measure-usage-and-web-vitals-with-cookieless-posthog.md).
-- Renovate updates the image tag and the npm package together. Never change one without the other.
+- The launcher reads the installed `@playwright/test` version to build the image tag.
+  Renovate updates the package, so there is no separate image pin to maintain.
 - Running `pnpm exec playwright test` directly on your machine is fine for a quick check of behavior, but
   ignore its snapshot results.
 
