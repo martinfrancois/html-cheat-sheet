@@ -71,7 +71,7 @@ the old offset.
   off. Focus rings on code blocks, buttons and links at an entry's edge lost a side, and at 320
   pixels the end of `display: table-column-group` and of the `<marquee>` entry's text was cut. Each
   entry keeps room for a focus ring at its sides and bottom, with a negative margin of the same
-  size so nothing moves, and below 22.5rem the facts stack and the "Use instead" note has less
+  size so nothing moves. When the column is narrower than 20.5rem, the facts stack and the "Use instead" note has less
   padding, so their widest code fits.
 * Bad, because Lighthouse runs axe before the entries below the screen are drawn. An entry taller
   than its estimate then reaches past its box into the next one, and axe read a code chip there as

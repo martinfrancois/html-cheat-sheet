@@ -38,7 +38,7 @@ worker can detect a new deploy and tell the reader.
 
 The service worker caches the page, its scripts and styles, its fonts, and the editor chunk
 ([ADR 0004](0004-edit-examples-with-codemirror-6-loaded-on-demand.md)). When a new deploy is found,
-the page shows an "Updated, reload" notice. The reader reloads when they choose, and the new version
+the page shows "A new version is ready." with a Reload button. When the reader reloads, the new version
 replaces the cached one.
 
 ### Consequences
@@ -57,7 +57,7 @@ replaces the cached one.
 
 Playwright tests check two things. First, after one visit with the network cut off, a reload still
 shows the page, search works, and Edit opens the editor. Second, after a new build is served, an
-open page shows the "Updated, reload" notice, and a reload shows the new content.
+open page shows "A new version is ready." and clicking Reload shows the new content.
 
 ## Pros and Cons of the Options
 
