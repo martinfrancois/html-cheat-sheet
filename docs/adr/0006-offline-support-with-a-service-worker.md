@@ -38,8 +38,8 @@ worker can detect a new deploy and tell the reader.
 
 The service worker caches the page, its scripts and styles, its fonts, and the editor chunk
 ([ADR 0004](0004-edit-examples-with-codemirror-6-loaded-on-demand.md)). When a new deploy is found,
-the page shows "A new version is ready." with a Reload button. When the reader reloads, the new version
-replaces the cached one.
+the page shows "A new version is ready." with a Reload button. The reader reloads when they choose,
+and the new version replaces the cached one.
 
 ### Consequences
 
