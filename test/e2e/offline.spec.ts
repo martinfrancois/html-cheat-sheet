@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { preview } from "vite";
-import { liveOutput } from "./helpers.ts";
+import { entry, liveOutput } from "./helpers.ts";
 
 test.use({ serviceWorkers: "allow" });
 
@@ -17,8 +17,35 @@ test("works offline after the first visit", async ({ page, context }) => {
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("<html> cheat sheet");
-  const output = await liveOutput(page, "picture-source-example-1");
-  await expect(output.getByRole("img")).toHaveJSProperty("complete", true);
+  const pictureOutput = await liveOutput(page, "picture-source-example-1");
+  await expect(pictureOutput.getByRole("img")).toHaveJSProperty("complete", true);
+
+  // Search and clearing it work from the precached scripts (SPEC.md 9.1).
+  const search = page.getByLabel("Search elements and attributes");
+  await search.fill("dialgo");
+  await expect(entry(page, "dialog")).toBeVisible();
+  await expect(entry(page, "strong-b")).toBeHidden();
+  await expect(page.getByRole("status")).toHaveText(/^\d+ (entry matches|entries match)\.$/);
+  await search.fill("qqqqzzzz");
+  await expect(page.getByRole("status")).toHaveText('Nothing matches "qqqqzzzz".');
+  await expect(page.locator("article[data-entry]:visible")).toHaveCount(0);
+  await search.fill("");
+  await expect(page.locator("article[data-entry]:visible")).toHaveCount(await page.locator("article[data-entry]").count());
+
+  // Edit loads CodeMirror on demand, typing updates its live output, and Reset restores the example
+  // (SPEC.md 9.4, ADR 0004).
+  const example = page.locator("#strong-b-example-1");
+  const output = await liveOutput(page, "strong-b-example-1");
+  await example.getByRole("button", { name: "Edit code" }).click();
+  const editor = example.getByRole("textbox", { name: /Edit example/ });
+  await expect(editor).toBeFocused();
+  await page.keyboard.press("ControlOrMeta+End");
+  await page.keyboard.type("<p><strong>Edited</strong></p>");
+  await expect(output.getByText("Edited")).toBeVisible();
+  await example.getByRole("button", { name: "Reset example" }).click();
+  await expect(output.getByText("Edited")).toHaveCount(0);
+  await expect(output.getByText("Aurora 3")).toBeVisible();
+  await expect(example.getByRole("button", { name: "Edit code" })).toBeFocused();
 });
 
 test("offers a reload when a new version is deployed, then shows it", async ({ page }) => {
