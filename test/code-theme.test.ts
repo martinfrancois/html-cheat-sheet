@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { parse } from "node-html-parser";
 import { codeToHtml } from "shiki";
 import { breakAtSeams, codeTheme, keepAttributesTogether, keepIndentWithFirstToken } from "../src/lib/code-theme.ts";
 
@@ -61,4 +62,17 @@ test("a script may wrap before a member that follows a call", async () => {
 
 test("an indented line never wraps between its indentation and its first token", async () => {
   assert.match(await seams(`<div>\n  <section aria-labelledby="comments"></section>\n</div>`), /\n {2}<section\|/);
+});
+
+// Parse the spans inside Shiki's <pre> instead of treating its contents as plain text.
+const highlightedCode = async (code: string) => parse(await highlight(code), { blockTextElements: {} });
+
+test("a hyphenated attribute stays with the indentation at the start of its line", async () => {
+  const html = await highlightedCode(`<svg\n    aria-label="Sunny">`);
+  assert.equal(html.querySelector(".lead")?.text, "    aria-label");
+});
+
+test("a short hyphenated attribute keeps its name and spaced value together", async () => {
+  const html = await highlightedCode(`<nav aria-label="Main menu">`);
+  assert.equal(html.querySelector(".attribute")?.text, 'aria-label="Main menu"');
 });

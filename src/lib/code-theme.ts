@@ -49,7 +49,8 @@ export const breakAtSeams: ShikiTransformer = {
     line.children = tokens.flatMap((token, index) => {
       const text = textOf(token);
       // A name such as aria-labelledby stays whole; only a longer run of text may break at a hyphen.
-      if (token.type === "element" && token.properties.class !== "closing-tag") {
+      // The lead, attribute and closing-tag wrappers already have their own wrapping rules.
+      if (token.type === "element" && !token.properties.class) {
         const name = text.includes("-") ? text.length : Infinity;
         if (/^(<!--|-->)$/.test(text) || name <= Math.min(CHIP_ROW, room)) token.properties.class = "keep";
         else if (name <= Math.min(CHIP_ROW, wideRoom)) token.properties.class = "keep wide";
