@@ -216,6 +216,14 @@ test.describe("the cheat sheet", () => {
     await page.goto("/");
     const output = await liveOutput(page, "popover-example-1");
     const frame = page.locator("#popover-example-1 iframe");
+    // liveOutput waits for the document to mount, not for its first height message to resize the frame.
+    await expect
+      .poll(async () => {
+        const height = (await frame.boundingBox())!.height;
+        const contentHeight = await output.locator("html").evaluate((html) => html.getBoundingClientRect().height);
+        return Math.abs(height - Math.ceil(contentHeight));
+      })
+      .toBeLessThan(1);
     const resting = (await frame.boundingBox())!.height;
     const toggle = output.getByRole("button", { name: "What's a popover?" });
     await toggle.click();
