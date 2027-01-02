@@ -212,6 +212,24 @@ test.describe("the cheat sheet", () => {
     await expect.poll(async () => (await frame.boundingBox())!.height).toBe(resting);
   });
 
+  test("grows the live output to show an open popover whole, and shrinks it after", async ({ page }) => {
+    await page.goto("/");
+    const output = await liveOutput(page, "popover-example-1");
+    const frame = page.locator("#popover-example-1 iframe");
+    const resting = (await frame.boundingBox())!.height;
+    const toggle = output.getByRole("button", { name: "What's a popover?" });
+    await toggle.click();
+    const popover = output.locator(":popover-open");
+    await expect(popover).toBeVisible();
+    await expect.poll(async () => (await frame.boundingBox())!.height).toBeGreaterThan(resting);
+    const [frameBox, popoverBox] = [(await frame.boundingBox())!, (await popover.boundingBox())!];
+    expect(popoverBox.y).toBeGreaterThanOrEqual(frameBox.y);
+    expect(popoverBox.y + popoverBox.height).toBeLessThanOrEqual(frameBox.y + frameBox.height);
+    await toggle.click();
+    await expect(popover).toHaveCount(0);
+    await expect.poll(async () => (await frame.boundingBox())!.height).toBe(resting);
+  });
+
   for (const width of [BESIDE_A_SCROLLBAR, 320]) {
     test(`a wrapped code line never starts with a row of only indentation at ${width} pixels`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
@@ -713,6 +731,24 @@ test.describe("theme", () => {
     await page.getByRole("button", { name: "Switch to dark mode" }).click();
     const output = await liveOutput(page, "strong-b-example-1");
     await expect(output.locator("html")).toHaveCSS("color-scheme", "dark");
+  });
+
+  test("re-renders an edited live output in dark mode without losing the edit", async ({ page }) => {
+    await page.goto("/");
+    const example = page.locator("#strong-b-example-1");
+    const output = await liveOutput(page, "strong-b-example-1");
+    await expect(output.locator("html")).toHaveCSS("color-scheme", "light");
+    await example.getByRole("button", { name: "Edit code" }).click();
+    const editor = example.getByRole("textbox", { name: /Edit example/ });
+    await expect(editor).toBeFocused();
+    await page.keyboard.press("ControlOrMeta+End");
+    await page.keyboard.type("<p><strong>Edited before switching themes</strong></p>");
+    await expect(output.getByText("Edited before switching themes")).toBeVisible();
+
+    await page.getByRole("button", { name: "Switch to dark mode" }).click();
+    await expect(output.locator("html")).toHaveCSS("color-scheme", "dark");
+    await expect(output.getByText("Edited before switching themes")).toBeVisible();
+    await expect(editor).toContainText("Edited before switching themes");
   });
 
   test("follows the system setting and stores nothing until clicked", async ({ browser }) => {
