@@ -594,6 +594,27 @@ test.describe("search", () => {
     await expect(page.getByRole("status")).toHaveText(/^\d+ (entry matches|entries match)\.$/);
   });
 
+  test("matches every word in any order", async ({ page }) => {
+    await page.goto("/");
+    // The dialog entry says "A dialog box"; the same two words in reverse order still find it.
+    await page.getByLabel("Search elements and attributes").fill("box dialog");
+    await expect(entry(page, "dialog")).toBeVisible();
+    await expect(entry(page, "strong-b")).toBeHidden();
+    await expect(page.getByRole("status")).toHaveText("1 entry matches.");
+  });
+
+  test("hides chapters and index items without matches", async ({ page }) => {
+    await page.goto("/");
+    await page.getByLabel("Search elements and attributes").fill("box dialog");
+    await expect(page.getByRole("region", { name: "Interactive elements" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Text-level semantics" })).toBeHidden();
+    const index = page.getByRole("navigation", { name: "Index" });
+    await expect(index.getByRole("link", { name: "<dialog>", exact: true })).toBeVisible();
+    await expect(index.getByRole("link", { name: "<strong>", exact: true })).toBeHidden();
+    await expect(index.locator("[data-index-chapter]:visible")).toHaveCount(1);
+    await expect(index.locator("[data-index-entry]:visible")).toHaveCount(1);
+  });
+
   test("finds an element by name with angle brackets", async ({ page }) => {
     await page.goto("/");
     await page.getByLabel("Search elements and attributes").fill("<b>");
@@ -614,6 +635,22 @@ test.describe("search", () => {
     await page.goto("/");
     await page.keyboard.press("/");
     await expect(page.getByLabel("Search elements and attributes")).toBeFocused();
+  });
+
+  test("types the slash key in an open editor instead of focusing search", async ({ page }) => {
+    await page.goto("/");
+    const example = page.locator("#strong-b-example-1");
+    await example.getByRole("button", { name: "Edit code" }).click();
+    const editor = example.getByRole("textbox", { name: /Edit example/ });
+    await expect(editor).toBeFocused();
+    await page.keyboard.press("ControlOrMeta+End");
+    const before = await editor.textContent();
+    await page.keyboard.press("/");
+    await expect.poll(() => editor.textContent()).toBe(`${before}/`);
+    await expect(editor).toBeFocused();
+    const search = page.getByLabel("Search elements and attributes");
+    await expect(search).not.toBeFocused();
+    await expect(search).toHaveValue("");
   });
 });
 
