@@ -43,6 +43,9 @@ export function setupSearch(): void {
   };
 
   input.addEventListener("input", update);
+  // The input renders before this module loads, so a query typed on a slow
+  // connection (or restored by the browser) is already there at setup.
+  if (input.value) update();
   addEventListener("keydown", (event) => {
     const typing = (event.target as HTMLElement).closest("input, textarea, select, [contenteditable], .cm-editor");
     if (event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
