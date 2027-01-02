@@ -612,6 +612,24 @@ test.describe("search", () => {
     await expect(entry(page, "marquee")).toBeVisible();
   });
 
+  test("filters a query typed before the search script loads", async ({ page }) => {
+    // Hold the main module script back, type while it is still loading, then let it run:
+    // setupSearch must apply the query that is already in the box.
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route("**/*.js", async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto("/", { waitUntil: "commit" });
+    const search = page.getByLabel("Search elements and attributes");
+    await search.fill("dialog");
+    release();
+    await expect(entry(page, "dialog")).toBeVisible();
+    await expect(entry(page, "strong-b")).toBeHidden();
+    await expect(page.getByRole("status")).toHaveText(/^\d+ (entry matches|entries match)\.$/);
+  });
+
   test("filters entries and tolerates a typo", async ({ page }) => {
     await page.goto("/");
     await page.getByLabel("Search elements and attributes").fill("dialgo");
