@@ -596,8 +596,8 @@ test.describe("search", () => {
 
   test("matches every word in any order", async ({ page }) => {
     await page.goto("/");
-    // The dialog entry says "A dialog box"; the same two words in reverse order still find it.
-    await page.getByLabel("Search elements and attributes").fill("box dialog");
+    // In the dialog entry "box" comes before every "modal", so only a search that ignores the order finds it.
+    await page.getByLabel("Search elements and attributes").fill("modal box");
     await expect(entry(page, "dialog")).toBeVisible();
     await expect(entry(page, "strong-b")).toBeHidden();
     await expect(page.getByRole("status")).toHaveText("1 entry matches.");
